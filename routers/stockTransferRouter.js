@@ -18,9 +18,9 @@ stockTransferRouter
 stockTransferRouter.get("/status=draft", getAllDrafted);
 stockTransferRouter.patch("/:transferId/shipping", changeIntoShipped);
 stockTransferRouter.get("/status=shipped", getAllShippedTransfer);
-stockTransferRouter.patch("/:trasnferId/delivered", changeStatusIntoDelivered);
+stockTransferRouter.patch("/:transferId/delivered", changeStatusIntoDelivered);
 stockTransferRouter.get("/status=delivered", getAllDelivered);
-stockTransferRouter.get("/status=delivered/transferId", getDocument);
+stockTransferRouter.get("/status=delivered/:transferId", getDocument);
 
 stockTransferRouter.patch("/:stockTransferId", updateStockTransfer);
 module.exports = stockTransferRouter;

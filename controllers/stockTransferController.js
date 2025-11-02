@@ -134,8 +134,8 @@ exports.changeIntoShipped = catchAsync(async (req, res, next) => {
       },
     ],
   });
-  transfer.status = "transferred";
-  await transfer.save({ validateBeforeSave: false });
+  // transfer.status = "transferred";
+  // await transfer.save({ validateBeforeSave: false });
   res.status(200).json({
     status: "success",
     message:
@@ -146,7 +146,7 @@ exports.changeIntoShipped = catchAsync(async (req, res, next) => {
 // change status into delivered
 exports.changeStatusIntoDelivered = catchAsync(async (req, res, next) => {
   const { transferId } = req.params;
-  if (transferId) return next(new AppError("provide transfer id", 500));
+  if (!transferId) return next(new AppError("provide transfer id", 500));
   const transfer = await StockTransfer.findById(transferId);
   if (!transfer)
     return next(new AppError("no stock transfer found with that id", 404));

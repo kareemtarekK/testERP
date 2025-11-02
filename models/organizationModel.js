@@ -17,6 +17,7 @@ const organizationSchema = new mongoose.Schema(
       type: String,
       required: [true, "Enter organization's country"],
     },
+    locations: Array,
     email: {
       type: String,
       required: [true, "Enter email"],
@@ -26,14 +27,6 @@ const organizationSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
-    created_at: {
-      type: Date,
-      default: Date.now,
-    },
-    updated_at: {
-      type: Date,
-      default: Date.now,
-    },
   },
   {
     toJSON: {
@@ -42,6 +35,7 @@ const organizationSchema = new mongoose.Schema(
     toObject: {
       virtuals: true,
     },
+    timestamps: true,
   }
 );
 organizationSchema.pre("save", async function (next) {
