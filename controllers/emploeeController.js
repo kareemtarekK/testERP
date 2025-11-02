@@ -52,7 +52,7 @@ exports.updateEmployee = catchAsync(async (req, res, next) => {
     },
   });
 });
-// delete an employee
+// delete  employee
 exports.deleteEmployee = catchAsync(async (req, res, next) => {
   const { employeeId } = req.params;
   if (!employeeId) return next(new AppError("provide an employee id", 500));
