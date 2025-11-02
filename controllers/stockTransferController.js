@@ -107,7 +107,7 @@ exports.changeIntoShipped = catchAsync(async (req, res, next) => {
     await inventoryFrom.save({ validateBeforeSave: false });
     await from.save({ validateBeforeSave: false });
   }
-  // add shipping cost into transfer action
+  // add shipping cost into transfer transaction
   transfer.shippingCost = req.body.shippingCost;
   // change status from draft into shipped
   transfer.status = "shipping";
