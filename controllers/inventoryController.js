@@ -12,7 +12,7 @@ exports.createInventory = catchAsync(async (req, res, next) => {
     },
   });
 });
-// get all inventorie
+// get all inventories
 exports.getAllInventories = catchAsync(async (req, res, next) => {
   const inventories = await Inventory.find();
   res.status(200).json({
