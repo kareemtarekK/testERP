@@ -15,6 +15,7 @@ const inventorySchema = new mongoose.Schema(
       type: Number,
       min: [0, "capacity can`t be negative"],
     },
+    avatar: String,
   },
   { timestamps: true }
 );

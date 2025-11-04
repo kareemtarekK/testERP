@@ -1,5 +1,6 @@
 const express = require("express");
 const employeeRouter = express.Router();
+const upload = require("./../services/upload");
 const {
   createEmployee,
   getAllEmployees,
@@ -7,7 +8,10 @@ const {
   updateEmployee,
   deleteEmployee,
 } = require("./../controllers/emploeeController");
-employeeRouter.route("/").get(getAllEmployees).post(createEmployee);
+employeeRouter
+  .route("/")
+  .get(getAllEmployees)
+  .post(upload.single("avatar"), createEmployee);
 employeeRouter
   .route("/:employeeId")
   .get(getAnEmployee)
