@@ -93,6 +93,10 @@ const employeeSchema = new mongoose.Schema(
       type: Date,
       required: [true, "enter your employment date"],
     },
+    shift: {
+      start: Date,
+      end: Date,
+    },
   },
   { timestamps: true }
 );

@@ -27,6 +27,10 @@ const cookieParser = require("cookie-parser");
 const departmentRouter = require("./routers/departmentRouter.js");
 const roleRouter = require("./routers/roleRouter.js");
 const employeeRouter = require("./routers/employeeRouter.js");
+const {
+  createDailyAttendance,
+} = require("./controllers/attendanceController.js");
+const attendanceRouter = require("./routers/attendanceRouter.js");
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
@@ -52,6 +56,8 @@ app.use("/api/v1/saleInvoices", saleInvoiceRouter);
 app.use("/api/v1/departments", departmentRouter);
 app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/employees", employeeRouter);
+app.use("/api/v1/attendances", attendanceRouter);
+
 app.use("/", (req, res, next) => {
   res.send("Welcome to ERP");
 });
@@ -59,4 +65,4 @@ app.all("*", (req, res, next) => {
   next(new AppError(`can't find ${req.originalUrl} on this server`, 404));
 });
 app.use(globalErrorHandling);
-module.exports = app;
+createDailyAttendance(), (module.exports = app);
