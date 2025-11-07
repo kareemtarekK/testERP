@@ -111,6 +111,7 @@ exports.getAllAttendancesAtDay = catchAsync(async (req, res, next) => {
     },
   });
 });
+// get all attendances
 exports.getAllAttendances = catchAsync(async (req, res, next) => {
   const attendances = await Attendance.find().populate({
     path: "employee",
