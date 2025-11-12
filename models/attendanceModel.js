@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Employee = require("./employeesModel");
+const Payroll = require("./payrollModel");
 const attendanceSchema = new mongoose.Schema(
   {
     employee: {
@@ -14,8 +15,14 @@ const attendanceSchema = new mongoose.Schema(
     checkIn: Date,
     checkOut: Date,
     totalHours: Number,
-    overtime: Number,
-    deduction: Number,
+    overtime: {
+      type: Number,
+      default: 0,
+    },
+    deduction: {
+      type: Number,
+      default: 0,
+    },
     status: {
       type: String,
       enum: {
@@ -38,8 +45,25 @@ attendanceSchema.pre("save", async function (next) {
       this.overtime = this.totalHours - fixedHours;
     if (this.totalHours - fixedHours < 0)
       this.deduction = this.totalHours - fixedHours;
+    const { bonus, salary, shift } = await Employee.findById(this.employee);
+    const fixedHour = (shift.end - shift.start) / (1000 * 60 * 60);
+    const hourPrice = salary / (22 * fixedHour);
+    const payroll = await Payroll.findOne({
+      employee: employee._id,
+    });
+    payroll.deduction.amount += this.deduction * hourPrice;
+    payroll.overtime += this.overtime * hourPrice;
+    payroll.bonus.amount = bonus;
+    if (this.overtime) {
+      payroll.total += this.overtime * hourPrice;
+    }
+    if (this.deduction) {
+      payroll.total += this.deduction * hourPrice;
+    }
+    // payroll.total += salary;
+    if (bonus) payroll.total += bonus;
+    await payroll.save({ validateBeforeSave: false });
   }
-
   next();
 });
 const Attendance = mongoose.model("Attendance", attendanceSchema);

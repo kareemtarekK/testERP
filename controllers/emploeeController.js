@@ -1,10 +1,16 @@
 const Employee = require("./../models/employeesModel");
+const Payroll = require("./../models/payrollModel");
 const catchAsync = require("./../utils/catchAsync");
 const AppError = require("./../utils/appError");
 // create employee
 exports.createEmployee = catchAsync(async (req, res, next) => {
-  req.body.avatar = req.file.path;
+  // req.body.avatar = req.file.path;
   const employee = await Employee.create(req.body);
+  await Payroll.create({
+    employee: employee._id,
+    date: new Date(`${new Date().getMonth()}-30`),
+    salary: employee.salary,
+  });
   res.status(201).json({
     status: "success",
     data: {

@@ -97,6 +97,10 @@ const employeeSchema = new mongoose.Schema(
       start: Date,
       end: Date,
     },
+    bonus: {
+      type: Number,
+      dafault: 0,
+    },
   },
   { timestamps: true }
 );

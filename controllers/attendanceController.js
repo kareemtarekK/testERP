@@ -2,6 +2,7 @@ const Employee = require("./../models/employeesModel");
 const catchAsync = require("./../utils/catchAsync");
 const AppError = require("./../utils/appError");
 const Attendance = require("./../models/attendanceModel");
+const Payroll = require("./../models/payrollModel");
 const cron = require("node-cron");
 exports.createDailyAttendance = () => {
   cron.schedule("0 9 * * 0-4", async () => {
@@ -11,14 +12,15 @@ exports.createDailyAttendance = () => {
     for (let employee of employees) {
       const existing = await Attendance.findOne({
         employee: employee._id,
-        date: today,
+        // date: today,
       });
-      if (!existing)
-        await Attendance.create({
-          employee: employee._id,
-          date: today,
-          status: "absent",
-        });
+      // if (!existing) {
+      await Attendance.create({
+        employee: employee._id,
+        date: today,
+        status: "absent",
+      });
+      // }
     }
   });
 };

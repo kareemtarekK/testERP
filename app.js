@@ -27,6 +27,7 @@ const cookieParser = require("cookie-parser");
 const departmentRouter = require("./routers/departmentRouter.js");
 const roleRouter = require("./routers/roleRouter.js");
 const employeeRouter = require("./routers/employeeRouter.js");
+const payrollRouter = require("./routers/payrollRouter.js");
 const {
   createDailyAttendance,
 } = require("./controllers/attendanceController.js");
@@ -57,7 +58,7 @@ app.use("/api/v1/departments", departmentRouter);
 app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/employees", employeeRouter);
 app.use("/api/v1/attendances", attendanceRouter);
-
+app.use("/api/v1/payrolls", payrollRouter);
 app.use("/", (req, res, next) => {
   res.send("Welcome to ERP");
 });
