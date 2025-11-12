@@ -12,15 +12,15 @@ exports.createDailyAttendance = () => {
     for (let employee of employees) {
       const existing = await Attendance.findOne({
         employee: employee._id,
-        // date: today,
-      });
-      // if (!existing) {
-      await Attendance.create({
-        employee: employee._id,
         date: today,
-        status: "absent",
       });
-      // }
+      if (!existing) {
+        await Attendance.create({
+          employee: employee._id,
+          date: today,
+          status: "absent",
+        });
+      }
     }
   });
 };
