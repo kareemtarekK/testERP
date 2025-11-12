@@ -11,7 +11,7 @@ const DB = process.env.DATABASE_STRING.replace(
 mongoose
   .connect(DB)
   .then(() => {
-    console.log("Database connection successful✅");
+    console.log("Database connected successfully✅");
   })
   .catch((err) => {
     console.log("Error 🔥", err);
