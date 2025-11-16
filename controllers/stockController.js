@@ -239,14 +239,14 @@ exports.stockIn = catchAsync(async (req, res, next) => {
       {
         accountId: accountpurchases._id,
         description: `Records purchases made ${req.order.totalAmount} for stocking inventory`,
-        debit: 0,
-        credit: req.order.totalAmount,
+        debit: req.order.totalAmount,
+        credit: 0,
       },
       {
         accountId: accountBank._id,
         description: `Tracks cash paid ${req.order.totalAmount} for purchasing inventory stock`,
-        debit: req.order.totalAmount,
-        credit: 0,
+        debit: 0,
+        credit: req.order.totalAmount,
       },
     ],
   });
@@ -279,7 +279,7 @@ exports.stockOut = catchAsync(async (req, res, next) => {
   const jornal = await Jornal.findOne({ jornalType: "sales" });
   const accountRevenue = await Account.findOne({ name: "sales-revenue" });
   const accountCustomerReceivable = await Account.findOne({
-    name: "customer-receivable",
+    name: "cash/bank",
   });
   await JornalEntry.create({
     jornalId: jornal._id,

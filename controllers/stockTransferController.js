@@ -112,10 +112,9 @@ exports.changeIntoShipped = catchAsync(async (req, res, next) => {
   // change status from draft into shipped
   transfer.status = "shipping";
   await transfer.save({ validateBeforeSave: false });
-
   // create journal entry for stock transfer
   const jornal = await Jornal.findOne({ jornalType: "stock-transfer" });
-  const accountExpense = await Account.findOne({ name: "expenses" });
+  const accountExpense = await Account.findOne({ name: "shipping" });
   const accountBank = await Account.findOne({ name: "cash/bank" });
   await JornalEntry.create({
     jornalId: jornal._id,
@@ -123,14 +122,14 @@ exports.changeIntoShipped = catchAsync(async (req, res, next) => {
       {
         accountId: accountExpense._id,
         description: `Records shipping cost ${transfer.shippingCost} for stock transfer`,
-        debit: 0,
-        credit: transfer.shippingCost,
+        debit: transfer.shippingCost,
+        credit: 0,
       },
       {
         accountId: accountBank._id,
         description: `Tracks cash paid ${transfer.shippingCost} for stock transfer`,
-        debit: transfer.shippingCost,
-        credit: 0,
+        debit: 0,
+        credit: transfer.shippingCost,
       },
     ],
   });
