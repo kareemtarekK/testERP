@@ -232,7 +232,7 @@ exports.stockIn = catchAsync(async (req, res, next) => {
   // create journal entry for stock in
   const journal = await Jornal.findOne({ jornalType: "purchases" });
   const accountpurchases = await Account.findOne({ name: "purchases-expense" });
-  const accountBank = await Account.findOne({ name: "cash/bank" });
+  const accountBank = await Account.findOne({ name: "supplier (AP)" });
   await JornalEntry.create({
     jornalId: journal._id,
     lines: [

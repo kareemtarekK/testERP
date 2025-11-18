@@ -28,6 +28,7 @@ const departmentRouter = require("./routers/departmentRouter.js");
 const roleRouter = require("./routers/roleRouter.js");
 const employeeRouter = require("./routers/employeeRouter.js");
 const payrollRouter = require("./routers/payrollRouter.js");
+const invoicePayment = require("./routers/purchaseInvoicePaymentRouter.js");
 const {
   createDailyAttendance,
 } = require("./controllers/attendanceController.js");
@@ -59,6 +60,7 @@ app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/employees", employeeRouter);
 app.use("/api/v1/attendances", attendanceRouter);
 app.use("/api/v1/payrolls", payrollRouter);
+app.use("/api/v1/invoice-pay", invoicePayment);
 app.use("/", (req, res, next) => {
   res.send("Welcome to ERP");
 });
