@@ -14,5 +14,6 @@ const paymentSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
 const InvoicePayment = mongoose.model("InvoicePayment", paymentSchema);
 module.exports = InvoicePayment;

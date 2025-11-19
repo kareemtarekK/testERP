@@ -5,28 +5,7 @@ const Account = require("./../models/accountingModel");
 const Jornal = require("./../models/jornalModel");
 const AppError = require("./../utils/appError");
 const catchAsync = require("./../utils/catchAsync");
-const jornalEntryForPayment = async (req) => {
-  const debitAccount = await Account.findOne({ name: "supplier (AP)" });
-  const creditAccount = await Account.findOne({ name: "cash/bank" });
-  const jornal = await Jornal.findOne({ jornalType: "invoice/payment" });
-  await JornalEntry.create({
-    jornalId: jornal._id,
-    lines: [
-      {
-        accountId: debitAccount._id,
-        description: `Paying ${req.body.amount} of purchase invoice to supplier`,
-        debit: req.body.amount,
-        credit: 0,
-      },
-      {
-        accountId: creditAccount._id,
-        description: `Cash/Bank payed ${req.body.amount} for purchase invoice`,
-        debit: 0,
-        credit: req.body.amount,
-      },
-    ],
-  });
-};
+
 // create invoice payment
 exports.createInvoicePayment = catchAsync(async (req, res, next) => {
   const { invoiceId } = req.params;
@@ -34,10 +13,11 @@ exports.createInvoicePayment = catchAsync(async (req, res, next) => {
   const invoice = await PurchaseInvoice.findById(invoiceId);
   if (!invoice) return next(new AppError("No invoice found with that id", 404));
   let payedInvoice;
-  const invoicePayment = await InvoicePayment.findOne({
+  const allInvoicePayment = await InvoicePayment.find({
     supplier: invoice.supplier,
     invoice: invoice._id,
   });
+  const invoicePayment = allInvoicePayment[allInvoicePayment.length - 1];
   if (invoicePayment) {
     const remaining = invoicePayment.remainingAmount;
     payedInvoice = await InvoicePayment.create({
@@ -54,7 +34,6 @@ exports.createInvoicePayment = catchAsync(async (req, res, next) => {
       remainingAmount: invoice.totalPayment - req.body.amount,
     });
   }
-  //   await jornalEntryForPayment(req);
   const debitAccount = await Account.findOne({ name: "supplier (AP)" });
   const creditAccount = await Account.findOne({ name: "cash/bank" });
   const jornal = await Jornal.findOne({ jornalType: "invoice/payment" });

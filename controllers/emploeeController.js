@@ -6,11 +6,11 @@ const AppError = require("./../utils/appError");
 exports.createEmployee = catchAsync(async (req, res, next) => {
   // req.body.avatar = req.file.path;
   const employee = await Employee.create(req.body);
-  await Payroll.create({
-    employee: employee._id,
-    date: new Date(`${new Date().getMonth()}-30`),
-    salary: employee.salary,
-  });
+  // await Payroll.create({
+  //   employee: employee._id,
+  //   date: new Date(new Date().getFullYear(), new Date().getMonth(), 30),
+  //   salary: employee.salary,
+  // });
   res.status(201).json({
     status: "success",
     data: {

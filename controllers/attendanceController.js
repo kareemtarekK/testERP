@@ -24,6 +24,18 @@ exports.createDailyAttendance = () => {
     }
   });
 };
+exports.createMonthlyPayrolls = () => {
+  cron.schedule("0 0 1 * *", async () => {
+    const employees = await Employee.find();
+    for (let employee of employees) {
+      await Payroll.create({
+        employee: employee._id,
+        date: new Date(new Date().getFullYear(), new Date().getMonth(), 30),
+        salary: employee.salary,
+      });
+    }
+  });
+};
 exports.getDailyAttendance = catchAsync(async (req, res, next) => {
   const attendance = await Attendance.find({
     date: new Date().setHours(0, 0, 0, 0),

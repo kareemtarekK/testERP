@@ -61,3 +61,31 @@ exports.deleteJornalEntry = catchAsync(async (req, res, next) => {
     data: null,
   });
 });
+exports.getAllJornalEntriesForAccount = catchAsync(async (req, res, next) => {
+  const { accountId } = req.params;
+  if (!accountId) return next(new AppError("provide account id", 400));
+  let totalDebit = 0,
+    totalCredit = 0;
+
+  const jornalEntries = await JornalEntry.find();
+  let allJornals = [];
+  for (let jornal of jornalEntries) {
+    const { lines } = jornal;
+    for (let line of lines) {
+      if (line.accountId == accountId) {
+        totalDebit += line.debit;
+        totalCredit += line.credit;
+        allJornals.push(jornal);
+      }
+    }
+  }
+  res.status(200).json({
+    status: "success",
+    results: allJornals.length,
+    data: {
+      totalDebit,
+      totalCredit,
+      allJornals,
+    },
+  });
+});

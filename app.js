@@ -19,7 +19,6 @@ const installmentRouter = require("./routers/installmentRouter.js");
 const saleOrderRouter = require("./routers/saleOrderRouter.js");
 const purchaseInvoiceRouter = require("./routers/purchaseInvoiceRouter.js");
 const saleInvoiceRouter = require("./routers/saleInvoiceRouter.js");
-const exployeeRouter = require("./routers/employeeRouter.js");
 const authRouter = require("./authRouters/authRouter");
 const globalErrorHandling = require("./utils/globalErrorHandling");
 const AppError = require("./utils/appError");
@@ -29,8 +28,10 @@ const roleRouter = require("./routers/roleRouter.js");
 const employeeRouter = require("./routers/employeeRouter.js");
 const payrollRouter = require("./routers/payrollRouter.js");
 const invoicePayment = require("./routers/purchaseInvoicePaymentRouter.js");
+
 const {
   createDailyAttendance,
+  createMonthlyPayrolls,
 } = require("./controllers/attendanceController.js");
 const attendanceRouter = require("./routers/attendanceRouter.js");
 app.use(express.json());
@@ -68,4 +69,6 @@ app.all("*", (req, res, next) => {
   next(new AppError(`can't find ${req.originalUrl} on this server`, 404));
 });
 app.use(globalErrorHandling);
-createDailyAttendance(), (module.exports = app);
+createDailyAttendance();
+createMonthlyPayrolls();
+module.exports = app;

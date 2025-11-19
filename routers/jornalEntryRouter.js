@@ -7,6 +7,7 @@ const {
   getJornalEntry,
   updateJornalEntry,
   deleteJornalEntry,
+  getAllJornalEntriesForAccount,
 } = require("./../controllers/jornalEntryController");
 jornalEntryRouter.route("/").get(getAllJornalEntries).post(createJornalEntry);
 jornalEntryRouter
@@ -14,4 +15,8 @@ jornalEntryRouter
   .get(getJornalEntry)
   .patch(updateJornalEntry)
   .delete(deleteJornalEntry);
+jornalEntryRouter.get(
+  "/:accountId/jornalEntries",
+  getAllJornalEntriesForAccount
+);
 module.exports = jornalEntryRouter;
